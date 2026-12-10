@@ -57,7 +57,6 @@ vim.lsp.config('ruff', {
     },
   },
 })
-vim.lsp.config('pyrefly', { filetypes = { 'python' } })
 vim.lsp.config('ty', { filetypes = { 'python' } })
 vim.lsp.config('eslint', {
   filetypes = { 'javascript', 'javascriptreact', 'javascript.jsx' },
@@ -84,7 +83,6 @@ local servers = {
   'bashls',
   'dockerls',
   'ruff',
-  'pyrefly',
   'ty',
   'rust_analyzer',
   'eslint',

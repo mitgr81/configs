@@ -1,10 +1,53 @@
 -- Treesitter pinned to the legacy-stable `master` branch (config API unchanged).
 -- :TSUpdate on install/update is handled by the PackChanged hook in init.lua.
 vim.pack.add {
-  { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'master' },
+  {
+    src = 'https://github.com/nvim-treesitter/nvim-treesitter',
+    version = 'master'
+  },
   'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
   'https://github.com/nvim-treesitter/nvim-treesitter-context',
 }
+
+-- Workaround for nvim-treesitter/nvim-treesitter#8626 (closed "not planned"):
+-- the heredoc-delimiter injection rule crashes on Neovim 0.12's treesitter API
+-- ("attempt to call method 'range' (a nil value)"). Override bash's injections
+-- query and drop only the heredoc rule; keep the rest (comment, regex, printf,
+-- bind) intact.
+vim.treesitter.query.set(
+  'bash',
+  'injections',
+  [[
+((comment) @injection.content
+  (#set! injection.language "comment"))
+
+((regex) @injection.content
+  (#set! injection.language "regex"))
+
+((command
+  name: (command_name) @_command
+  .
+  argument: [
+    (string) @injection.content
+    (concatenation (string) @injection.content)
+    (raw_string) @injection.content
+    (concatenation (raw_string) @injection.content)
+  ])
+  (#eq? @_command "printf")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.include-children)
+  (#set! injection.language "printf"))
+
+((command
+  name: (command_name) @_command
+  .
+  argument: [(string) (raw_string)] @injection.content)
+  (#eq? @_command "bind")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.include-children)
+  (#set! injection.language "readline"))
+  ]]
+)
 
 -- Defer setup after first render to improve startup time of `nvim {filename}`.
 vim.defer_fn(function()

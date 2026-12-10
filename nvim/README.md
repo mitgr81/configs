@@ -40,16 +40,16 @@ startup fast.
 
 ## Plugin management (vim.pack)
 
-| Task | How |
-|------|-----|
-| Add a plugin | Add `vim.pack.add{ 'https://github.com/owner/repo' }` to a `plugin/*.lua` file. Dependencies must be listed before dependents. |
-| Update all | `:PackUpdate` — opens a review tab; `:write` confirms, `:quit` discards, then `:restart`. |
-| Update some | `:PackUpdate snacks.nvim trouble.nvim` (tab-completes plugin names). |
-| Update, no prompt | `:PackUpdate!` |
-| Show installed (offline) | `:PackStatus` |
-| Remove a plugin | Delete its `vim.pack.add` line, then `:lua vim.pack.del{ 'name' }`. |
-| Health | `:checkhealth vim.pack` |
-| Roll back a bad update | `git checkout HEAD -- nvim-pack-lock.json` then `:lua vim.pack.update(nil, { offline = true, target = 'lockfile' })`. |
+| Task                     | How                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Add a plugin             | Add `vim.pack.add{ 'https://github.com/owner/repo' }` to a `plugin/*.lua` file. Dependencies must be listed before dependents. |
+| Update all               | `:packupdate` — opens a review tab; `:write` confirms, `:quit` discards, then `:restart`.                                         |
+| Update some              | `:packupdate snacks.nvim trouble.nvim`                                                                                           |
+| Update, no prompt        | `:packupdate!`                                                                                                                   |
+| Show installed (offline) | `:packupdate ++offline`                                                                                                          |
+| Remove a plugin          | Delete its `vim.pack.add` line, then `:packdel name`.                                                                            |
+| Health                   | `:checkhealth vim.pack`                                                                                                          |
+| Roll back a bad update   | `git checkout HEAD -- nvim-pack-lock.json` then `:packupdate ++offline ++lockfile`.                                              |
 
 Two plugins need special handling, documented inline in their files:
 `plugin/refactoring.lua` (adds `lewis6991/async.nvim`) and `plugin/jinja.lua`
@@ -67,7 +67,6 @@ Native Neovim LSP, configured in `plugin/lsp.lua`:
 
 ## Handy commands
 
-- `:PackUpdate` / `:PackUpdate!` / `:PackStatus` — plugin management (above).
 - `:KeymapLint` — flags keymaps that duplicate a Neovim 0.11+ built-in default
   (e.g. `<leader>ca` vs the default `gra`) into the quickfix list. Also runs
   automatically on the first `LspAttach`; view results with `<leader>xQ`.

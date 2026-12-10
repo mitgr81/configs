@@ -9,15 +9,15 @@ shell-integration = fish
 background-blur-radius = 20
 background-opacity = 0.9
 # theme = catppuccin-mocha
-theme=tokyonight-storm
+theme=TokyoNight Storm
 unfocused-split-opacity = 0.65
 window-save-state = always
 window-step-resize = true
 window-height = 44
 window-width = 190
 macos-titlebar-style=tabs
-# See https://github.com/ghostty-org/ghostty/pull/5696 for visual
-macos-icon = xray
+
+
 
 ## TEXT RENDERING
 bold-is-bright = true

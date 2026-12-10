@@ -22,9 +22,9 @@ abbr -a -- cdf 'cd ~/src/wonderboom_front'
 abbr -a -- cdh 'cd ~/src/hive'
 abbr -a -- cdmq 'cd ~/src/lodgenet-mq/'
 abbr -a -- cds 'cd ~/src/'
-abbr -a -- dcl 'docker compose logs -f --tail=100'
-abbr -a -- doc 'docker compose'
-abbr -a -- fig 'docker compose'
+abbr -a -- dcl 'podman compose logs -f --tail=100'
+abbr -a -- doc 'podman compose'
+abbr -a -- fig 'podman compose'
 abbr -a -- gbr 'git branch'
 abbr -a -- gco 'git checkout'
 abbr -a -- gdi 'git diff --ignore-submodules'
@@ -33,7 +33,11 @@ abbr -a -- hsatest 'poetry run pytest cloud_deploy site_appliance rpm_assets/sup
 abbr -a -- pull 'git pull'
 abbr -a -- push 'git push'
 abbr -a -- pv 'poetry run nvim'
+abbr -a -- uvv 'uv run nvim'
+abbr -a -- uvim 'uv run nvim'
 abbr -a -- scm 'printf "\nexport TERM=xterm; resize\n\n"; telnet scm.lodgenet.com'
+
+fish_add_path /Applications/Obsidian.app/Contents/MacOS
 
 # Created by `pipx` on 2022-05-16 16:52:50
 set PATH $PATH /$HOME/.local/bin
@@ -42,3 +46,5 @@ source $HOME/.config/op/plugins.sh
 
 status is-login; and pyenv init --path | source
 pyenv init - | source
+export PATH="$HOME/.local/bin:$PATH"
+export EDITOR="/opt/homebrew/bin/nvim"
